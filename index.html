@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Olshop Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-100 font-[Poppins]">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white shadow md:hidden">
+    <div class="flex items-center justify-between p-4">
+      <h1 class="font-bold text-2xl">Olshop <span class="text-pink-400 text-3xl">Quu</span></h1>
+      <button id="btnOpen" class="p-2 rounded-lg hover:bg-slate-100 text-2xl text-pink-400">☰</button>
+    </div>
+  </header>
+
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar"
+    class="fixed top-0 left-0 z-50 h-full w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 md:translate-x-0 md:static md:h-auto md:shadow-none">
+    
+    <div class="p-4 border-b flex items-center justify-between md:hidden">
+      <span class="font-bold text-2xl">Menu</span>
+      <button id="btnClose" class="p-2 rounded-lg hover:bg-slate-100">✕</button>
+    </div>
+
+    <nav class="p-4 space-y-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">🏠 Dashboard</a>
+      <a href="view/produk.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">📦 Barang</a>
+      <a href="view/transaksi.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">🧾 Pesanan</a>
+      <a href="view/olshop.html" class="block px-3 py-2 rounded-lg hover:bg-slate-100">📊 Dropship</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="content" class="pt-20 md:pt-6 md:ml-64 p-4 transition-all duration-300 mt-2">
+
+    <!-- Header -->
+    <header class="bg-white p-6 rounded-xl shadow mb-6 border-l-4 border-pink-500">
+      <h2 class="text-2xl font-bold">Halo, <span class="text-pink-500">Jeding </span>👋</h2>
+      <p class="text-slate-500">Apa kabar hari ini?</p>
+    </header>
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 gap-4 rounded-xl shadow p-5">
+      <div class="pl-3">
+      <h2 class="text-xl font-bold my-4">Data Toko hari ini</h2>
+      </div>
+      
+      <div class="bg-white p-5 mx-3 rounded-xl shadow flex items-center gap-4 col-span-2 border-l-4 border-b-4 border-green-500">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-green-100">💰</div>
+        <div>
+          <h3 class="text-sm text-slate-500">Pemasukan</h3>
+          <p class="font-bold whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)] text-2xl" id="pemasukan">
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow flex items-center gap-4 border-l-4 border-b-4 border-blue-500 col-span-2 mx-3">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100">📦</div>
+        <div>
+          <h3 class="text-sm text-slate-500 whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)]">Total Jenis Barang</h3>
+          <p class="font-bold whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)] text-2xl" id="total-barang"></p>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow flex items-center gap-4 border-l-4 border-green-700 col-span-2 border-b-4 mx-3">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-purple-100">📈</div>
+        <div>
+          <h3 class="text-sm text-slate-500">Total Laba</h3>
+          <p class="font-bold whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)] text-2xl" id="total-laba"></p>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-xl shadow flex items-center gap-4 border-l-4 border-indigo-500 col-span-2 mx-3 border-b-4">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-purple-100">📈</div>
+        <div>
+          <h3 class="text-sm text-slate-500">Total Pembelian</h3>
+          <p class="font-bold whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)] text-2xl" id="total-transaksi"></p>
+        </div>
+      </div>
+      <div class="bg-white p-5 rounded-xl shadow flex items-center gap-4 border-l-4 border-slate-500 col-span-2 mx-3 border-b-4">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-purple-100">📈</div>
+        <div>
+          <h3 class="text-sm text-slate-500">Total Stok</h3>
+          <p class="font-bold whitespace-nowrap text-[clamp(1rem,4vw,1.5rem)] text-2xl" id="total-stok"></p>
+        </div>
+      </div>
+
+    </section>
+    
+    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-5 border-l-4 border-yellow-500 mt-5">
+
+  <!-- HEADER -->
+  <div class="flex items-center gap-3 mb-4">
+    <div class="w-10 h-10 flex items-center justify-center rounded-full bg-yellow-100 text-yellow-600 text-lg">
+      ⚠️
+    </div>
+    <h3 class="font-semibold text-slate-800 text-lg">
+      Stok Menipis
+    </h3>
+  </div>
+
+  <!-- LIST BARANG (INI YANG NANTI DI LOOP) -->
+  <div id="list-stok" class="space-y-3">
+
+    <!-- TEMPLATE ITEM -->
+    <div class="flex items-center justify-between bg-yellow-50 px-4 py-3 rounded-lg">
+
+      <div>
+        <p class="font-medium text-slate-800">
+          Multivitamin Dewasa
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Stok: 45 unit
+        </p>
+      </div>
+
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-200 text-yellow-800">
+        Low Stock
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
+  </main>
+
+  <!-- Script -->
+  <script src="navbar/navbar.js"></script>
+  <script src="controller/index.js"></script>
+
+</body>
+</html>
